@@ -78,12 +78,17 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  align-items: end;
+  align-items: stretch;
   padding: 28px;
   border: 1px solid var(--panel-border);
   border-radius: 28px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.65));
   box-shadow: var(--shadow);
+}
+
+.hero > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .eyebrow,
@@ -118,7 +123,8 @@ button {
 .hero-actions {
   display: grid;
   gap: 14px;
-  min-width: 260px;
+  flex: 0 0 420px;
+  align-self: end;
 }
 
 .control-card,
@@ -496,12 +502,42 @@ th {
   }
 
   .hero {
-    align-items: start;
+    align-items: stretch;
     flex-direction: column;
+  }
+
+  .hero > div,
+  .hero-actions,
+  .hero-badge,
+  .control-card {
+    width: 100%;
+  }
+
+  .hero-actions {
+    flex: 1 1 auto;
+  }
+
+  .hero h1,
+  .hero-copy {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 800px) {
+  .background-orb-left {
+    display: none;
+  }
+
+  .app-shell {
+    padding: 20px 12px 40px;
+    width: fit-content;
+  }
+
+  .hero {
+    padding: 20px;
+    margin: 0 auto;
+  }
+
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
